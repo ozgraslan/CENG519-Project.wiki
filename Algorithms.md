@@ -13,11 +13,15 @@ To make the implementation easier, the co-factor is chosen as the determinant of
 For the LU decomposition [Doolittle Algorithm](https://www.geeksforgeeks.org/doolittle-algorithm-lu-decomposition/) is used.
 
 ### Doolittle Algorithm   
-The algorithm iteratively computes the rows of the upper triangular and the columns of the lower triangular matrices. Which can be implemented as matrix multiplications. 
-- Start with filling the first row of the upper triangular U with the first row of the matrix A.
-- Then fill the first column of the lower triangular L with the first column of the matrix A divided by U[0,0].
-- Iteratively compute:  
- `for i in range(1,n):`    
- `upper[i,:] = matrix[i,:]- np.matmul(lower, upper)[i,:]`    
- `lower[:,i] = (matrix[:,i]-np.matmul(upper.transpose(), lower.transpose())[i,:]) / upper[i,i]`  
+The algorithm iteratively computes the rows of the upper triangular and the columns of the lower triangular matrices. Which can be implemented as matrix multiplications:
+```python
+upper = np.zeros((n,n))
+lower = np.zeros((n,n))
+upper[0,:] = laplacian[0,:]
+lower[:,0] = laplacian[:,0] / upper[0,0]
+for i in range(1,n):
+    difference = laplacian[i,:]- np.matmul(lower, upper)
+    upper[i,:] = difference[i,:]
+    lower[:,i] = difference[:,i] / upper[i,i]
+```
 where the matrix nxn. (For our purposes n is the number of nodes in the graph.)
